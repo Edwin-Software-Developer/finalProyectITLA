@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "c:\\Proyecto\\finalProyectITLA\\finalProyectITLA\\ControlStock.csproj": {}
+    "C:\\Proyecto\\finalProyectITLA_repo\\ControlStock.csproj": {}
   },
   "projects": {
-    "c:\\Proyecto\\finalProyectITLA\\finalProyectITLA\\ControlStock.csproj": {
+    "C:\\Proyecto\\finalProyectITLA_repo\\ControlStock.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "c:\\Proyecto\\finalProyectITLA\\finalProyectITLA\\ControlStock.csproj",
+        "projectUniqueName": "C:\\Proyecto\\finalProyectITLA_repo\\ControlStock.csproj",
         "projectName": "ControlStock",
-        "projectPath": "c:\\Proyecto\\finalProyectITLA\\finalProyectITLA\\ControlStock.csproj",
+        "projectPath": "C:\\Proyecto\\finalProyectITLA_repo\\ControlStock.csproj",
         "packagesPath": "C:\\Users\\edwin.perez\\.nuget\\packages\\",
-        "outputPath": "c:\\Proyecto\\finalProyectITLA\\finalProyectITLA\\obj\\",
+        "outputPath": "C:\\Proyecto\\finalProyectITLA_repo\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\edwin.perez\\AppData\\Roaming\\NuGet\\NuGet.Config"
@@ -85,6 +85,10 @@
           "downloadDependencies": [
             {
               "name": "Microsoft.AspNetCore.App.Ref",
+              "version": "[8.0.33, 8.0.33]"
+            },
+            {
+              "name": "Microsoft.NETCore.App.Host.win-x64",
               "version": "[8.0.33, 8.0.33]"
             },
             {
