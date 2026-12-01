@@ -6,6 +6,8 @@ import { ConfiguracionPage } from './pages/configuracion-page';
 import { ALMACENES, CLIENTES, IMPUESTOS, MONEDAS, PROVEEDORES } from './data/catalog.configs';
 import { CatalogPage } from './pages/catalog-page';
 import { InformeInventarioPage } from './pages/informe-inventario-page';
+import { PrediccionesPage } from './pages/predicciones-page';
+import { DemandaPage } from './pages/demanda-page';
 import { LoginPage } from './pages/login-page';
 import { PlaceholderPage } from './pages/placeholder-page';
 import { ReposicionPage } from './pages/reposicion-page';
@@ -39,6 +41,8 @@ export const routes: Routes = [
       { path: 'proveedores', component: CatalogPage, data: { catalog: PROVEEDORES } },
       { path: 'clientes', component: CatalogPage, data: { catalog: CLIENTES } },
       { path: 'ia/informe-inventario', component: InformeInventarioPage },
+      { path: 'ia/predicciones', component: PrediccionesPage },
+      { path: 'ia/demanda', component: DemandaPage },
       { path: 'usuarios', component: UsuariosPage, canActivate: [roleGuard('Administrador')] },
       // Módulos del menú que aún no tienen pantalla
       { path: '**', component: PlaceholderPage },

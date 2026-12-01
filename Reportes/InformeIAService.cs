@@ -14,7 +14,7 @@ namespace ControlStock.Reportes
         private static readonly JsonSerializerOptions JsonRespuesta = new() { PropertyNameCaseInsensitive = true };
 
         // Texto común a todos los informes (ver Docs/PROMPTS_REPLICATE.md).
-        private const string PromptBase = """
+        internal const string PromptBase = """
             Eres el analista de inventario y ventas de ControlStock, un sistema de gestión para pequeños y medianos comercios de República Dominicana. Redactas informes claros para el dueño o gerente del negocio, que no es técnico y quiere saber qué pasa y qué hacer.
 
             REGLAS ESTRICTAS (si una regla choca con lo que parece útil, gana la regla):
@@ -148,8 +148,9 @@ namespace ControlStock.Reportes
         };
 
         /// <summary>Extrae y valida el JSON (tolera ```json ... ``` y texto alrededor).</summary>
-        internal static bool TryParsear(string texto, out InformeIA? informe, out string? error)
+        internal static bool TryParsear(string texto, out InformeIA? informe, out string? error, string[]? tiposPermitidos = null)
         {
+            var tipos = tiposPermitidos ?? Tipos;
             informe = null;
             error = null;
 
@@ -176,7 +177,7 @@ namespace ControlStock.Reportes
             // Normaliza valores fuera del vocabulario en lugar de rechazar todo el informe.
             foreach (var h in informe.Hallazgos)
             {
-                h.Tipo = Tipos.Contains(h.Tipo?.ToLowerInvariant()) ? h.Tipo!.ToLowerInvariant() : "general";
+                h.Tipo = tipos.Contains(h.Tipo?.ToLowerInvariant()) ? h.Tipo!.ToLowerInvariant() : "general";
                 h.Detalle ??= string.Empty;
             }
             foreach (var r in informe.Recomendaciones)

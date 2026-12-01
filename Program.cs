@@ -101,6 +101,10 @@ builder.Services.AddHttpClient<ReplicateClient>(client =>
 builder.Services.AddSingleton<InformeBuilder>();
 builder.Services.AddScoped<InformeIAService>();
 
+// ---- Predicciones y análisis de demanda (cálculo estadístico + interpretación con IA) ----
+builder.Services.AddSingleton<ControlStock.Predicciones.PrediccionesService>();
+builder.Services.AddScoped<ControlStock.Predicciones.AnalisisIAService>();
+
 // ---- CORS: frontend Angular (ng serve) ----
 const string FrontendCors = "Frontend";
 builder.Services.AddCors(options =>
