@@ -13,9 +13,9 @@ namespace ControlStock.Reportes
         public string Token { get; set; } = string.Empty;
 
         /// <summary>Modelo "propietario/nombre" de Replicate.</summary>
-        public string Model { get; set; } = "anthropic/claude-4.5-haiku";
+        public string Model { get; set; } = "openai/gpt-5-mini";
 
-        public int MaxTokens { get; set; } = 2500;
+        public int MaxTokens { get; set; } = 8000;
 
         /// <summary>
         /// Parámetros adicionales del modelo (nombre → valor en JSON), p. ej. { "reasoning_effort": "\"low\"" }.
